@@ -1,0 +1,457 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Great Vibes', cursive;
+    height: 100vh;
+    width: 100vw;
+    color: #fff;
+    background-color: #000;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    /* Allow vertical scrolling */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+body::-webkit-scrollbar {
+    display: none;
+    /* Hide scrollbar for Chrome/Safari */
+}
+
+.scroll-container {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+/* Background Video Styling - Fixed */
+#bg-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -2;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+/* Overlay to darken background and add pink tint */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 105, 180, 0.4), rgba(220, 20, 60, 0.6));
+    z-index: -1;
+}
+
+/* Main Content Container */
+.content {
+    text-align: center;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 90%;
+    padding: 30px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.title {
+    font-size: 5.5rem;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 20, 147, 0.9), 0 0 30px rgba(255, 20, 147, 0.6);
+    margin-bottom: 20px;
+    animation: heartbeat 3s infinite;
+}
+
+.subtitle {
+    font-family: 'Pacifico', cursive;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #ffe4e1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Button Styling */
+.heart-btn {
+    background: linear-gradient(45deg, #ff1493, #ff69b4);
+    border: none;
+    padding: 18px 45px;
+    font-size: 1.5rem;
+    color: white;
+    font-family: 'Pacifico', cursive;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.heart-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+}
+
+.heart-btn:active {
+    transform: scale(0.95);
+}
+
+.heart-icon {
+    margin-right: 10px;
+}
+
+/* Modal Styling */
+.modal {
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    /* Black w/ opacity */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 50px 40px;
+    border-radius: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 0 60px rgba(255, 105, 180, 0.9);
+    position: relative;
+    border: 6px solid #ff69b4;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.close-btn {
+    color: #ff1493;
+    float: right;
+    font-size: 40px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #c71585;
+}
+
+.love-text {
+    font-size: 4rem;
+    color: #dc143c;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.video-wrapper {
+    width: 100%;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    background: #000;
+}
+
+#rose-video {
+    width: 100%;
+    display: block;
+    max-height: 50vh;
+    /* Don't take up too much height */
+}
+
+.love-message {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: #c71585;
+    line-height: 1.6;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.05);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.05);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Pacifico', cursive;
+    color: #ffd1dc;
+    animation: bounce 2s infinite;
+}
+
+.down-arrow {
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+/* Poem Sections */
+.poem-section {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+.reveal-heart {
+    font-size: 5rem;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+.reveal-heart.active {
+    transform: scale(1.5) rotate(360deg);
+}
+
+.poem-content {
+    max-width: 650px;
+    text-align: center;
+    font-size: 2rem;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.poem-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Birthday Section */
+.birthday-section {
+    background: linear-gradient(to bottom, transparent, rgba(220, 20, 60, 0.8));
+}
+
+.birthday-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 4px solid gold;
+    padding: 50px 40px;
+    border-radius: 40px;
+    backdrop-filter: blur(20px);
+    text-align: center;
+    max-width: 550px;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+    position: relative;
+    animation: glow 3s infinite alternate;
+}
+
+.gold-sparkle {
+    font-size: 2rem;
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    animation: spin 3s linear infinite;
+}
+
+.bday-title {
+    font-size: 3.5rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.bday-msg {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+.lot-of-love {
+    margin-top: 25px;
+    font-size: 2rem;
+    font-family: 'Pacifico', cursive;
+    color: #ff69b4;
+    letter-spacing: 2px;
+}
+
+/* Final Surprise Section */
+.surprise-section {
+    background: linear-gradient(to top, rgba(220, 20, 60, 0.9), transparent);
+    min-height: 60vh;
+}
+
+.surprise-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.surprise-prompt {
+    font-size: 2.8rem;
+    color: #ffe4e1;
+    margin-bottom: 35px;
+    font-family: 'Great Vibes', cursive;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6);
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Extra Animations */
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 50px rgba(255, 215, 0, 0.7);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Existing Animations (popIn etc) */
+@keyframes popIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .title {
+        font-size: 3rem;
+        /* Adjusted for better mobile fit */
+        padding: 0 10px;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+        padding: 0 20px;
+    }
+
+    #bg-video {
+        /* Ensure portrait video fills the mobile screen perfectly */
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+    }
+
+    .modal-content {
+        padding: 30px 15px;
+        width: 92%;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .love-text {
+        font-size: 2rem;
+    }
+
+    .love-message {
+        font-size: 1.1rem;
+    }
+}
+
+/* Confetti Animation */
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+    }
+}

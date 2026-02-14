@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine Surprise</title>
+    <!-- Google Fonts for "Love" theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop id="bg-video">
+        <source src="Vid_source/Bg_vid.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Overlay for better text visibility -->
+    <div class="overlay"></div>
+
+    <!-- Main Content Container -->
+    <div class="scroll-container">
+        <!-- Hero Section -->
+        <section class="section hero">
+            <div class="content">
+                <h1 class="title">Happy Valentine's Day</h1>
+                <p class="subtitle">And a very special surprise...</p>
+                <div class="scroll-indicator">
+                    <span>Scroll for more love</span>
+                    <div class="down-arrow">❤️</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Poem Section 1 -->
+        <section class="section poem-section">
+            <div class="reveal-heart">💖</div>
+            <div class="poem-content hidden-text">
+                <p>"In your eyes, I found my home,<br>In your heart, I found my soul.<br>A love as vast as the starlit
+                    sky,<br>You're the reason I'll always fly."</p>
+            </div>
+        </section>
+
+        <!-- Poem Section 2 -->
+        <section class="section poem-section">
+            <div class="reveal-heart">💖</div>
+            <div class="poem-content hidden-text">
+                <p>"Like a rose in the morning dew,<br>My love bloomed just for you.<br>Every heartbeat whispers your
+                    name,<br>An eternal, burning, holy flame."</p>
+            </div>
+        </section>
+
+        <!-- Poem Section 3 (Birthday Reveal) -->
+        <section class="section birthday-section" id="birthday-gift">
+            <div class="birthday-card">
+                <div class="gold-sparkle">✨</div>
+                <h2 class="bday-title">Happy Birthday, My Queen! 🎂</h2>
+                <p class="bday-msg">
+                    Valentine’s Day is beautiful, but today is even more special because it’s the day the world was
+                    blessed with YOU.
+                    May your day be filled with as much joy as you give me every single day.
+                </p>
+                <div class="lot-of-love">A Lot of Love ❤️❤️❤️</div>
+            </div>
+        </section>
+
+        <!-- Final Surprise Section -->
+        <section class="section surprise-section">
+            <div class="surprise-content">
+                <p class="surprise-prompt">One More Special Gift...</p>
+                <button id="reveal-btn" class="heart-btn">
+                    <span class="heart-icon">❤️</span> Reveal My Love
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Surprise Video Modal (unchanged) -->
+    <div id="surprise-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="love-text">For You, My Love</h2>
+            <div class="video-wrapper">
+                <video id="rose-video" muted loop playsinline>
+                    <source src="Vid_source/rose.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <p class="love-message">
+                Every moment with you is like a beautiful rose unfolding.<br>
+                Happy Valentine's Day!
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
